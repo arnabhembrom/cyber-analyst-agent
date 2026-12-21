@@ -8,3 +8,10 @@
 * **Model Selection Rationale (`qwen2.5-coder:3b`, `Q4_K_M` 4-bit quantized, `~1.9 GB`):**
   * Selected over `7B+` models to guarantee zero swap thrashing inside `6 GB` VM RAM (`~2.2 GB` active footprint) while achieving fast CPU inference (`AVX2`) and strong deterministic `temperature=0.0` JSON schema adherence on pre-compressed (`~350-token`) multi-layer security telemetry (`sec-audit-lab` + `net-db-sentinel` + `runtime-watchdog`).
   * Selected official instruction-tuned model over uncensored variants (`Dolphin`) to preserve strict instruction-hierarchy defenses against indirect prompt injection (`OWASP LLM01`).
+
+### Step 1C — Empirical Cold-Start & Inference Benchmark (`2026-12-21`)
+* **Inference Endpoint:** `http://127.0.0` (`model="qwen2.5-coder:3b"`, `temperature=0.0`, `format="json"`, `num_ctx=2048`)
+* **Cold Model Load + Inference Wall Time:** `100.30s` (first load from `/opt/ollama-models` into VM RAM)
+* **Steady-State Generation Speed:** `15.96 tokens/sec` (`78` output tokens)
+* **Memory Footprint:** `4.4 GiB` used / `6.2 GiB` total (`1.8 GiB` available headroom remaining inside VM)
+* **Schema Compliance:** `100%` valid JSON output (`severity`, `mitre_technique`, `summary`, `recommended_action`)
