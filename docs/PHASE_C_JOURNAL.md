@@ -15,3 +15,7 @@
 * **Steady-State Generation Speed:** `15.96 tokens/sec` (`78` output tokens)
 * **Memory Footprint:** `4.4 GiB` used / `6.2 GiB` total (`1.8 GiB` available headroom remaining inside VM)
 * **Schema Compliance:** `100%` valid JSON output (`severity`, `mitre_technique`, `summary`, `recommended_action`)
+
+### Step 2 — Cross-Layer Telemetry Fusion & OWASP LLM01/LLM02/LLM04/LLM08/LLM10 Guardrails (`2026-12-22`)
+* **Implemented `src/cyber_analyst_agent/telemetry_fusion.py`:** Ingests Layer 1 (`sec-audit-lab` CSV), Layer 2 (`net-db-sentinel` JSON), and Layer 3 (`runtime-watchdog` JSON) reports with path/symlink containment (`CWE-22`, `CWE-59`), `SHA-256` sidecar integrity verification (`LLM04` / `NIST SI-7`), credential redaction (`LLM02`), `NFKC` + indirect prompt-injection sanitization (`LLM01`), and `<sensor_telemetry>` XML sandboxing.
+* **Dual-Hat Smoke Test Verified:** Compressed cross-layer alerts to **`105 tokens`** (`<= 350` ceiling) while blocking tampered `.sha256` sidecars and out-of-workspace path traversal.
