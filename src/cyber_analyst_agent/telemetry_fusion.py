@@ -95,9 +95,10 @@ def read_contained_regular_file(file_path: Path, base_dir: Path) -> tuple[bytes,
     base_resolved = base_dir.resolve(strict=True)
     candidate = file_path if file_path.is_absolute() else (base_resolved / file_path)
 
-    # Verify lexical containment inside base_dir before opening any path component (CWE-22)
+    # Normalize lexically via abspath() WITHOUT dereferencing symlinks so CWE-59 checks catch leaf symlinks
+    lexical_target = Path(os.path.abspath(str(candidate)))
     try:
-        rel = candidate.resolve(strict=False).relative_to(base_resolved)
+        rel = lexical_target.relative_to(base_resolved)
     except ValueError as exc:
         raise TelemetrySecurityError(f"Path traversal blocked outside workspace: {file_path}") from exc
 
