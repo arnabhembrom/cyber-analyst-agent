@@ -19,3 +19,8 @@
 ### Step 2 — Cross-Layer Telemetry Fusion & OWASP LLM01/LLM02/LLM04/LLM08/LLM10 Guardrails (`2026-12-22`)
 * **Implemented `src/cyber_analyst_agent/telemetry_fusion.py`:** Ingests Layer 1 (`sec-audit-lab` CSV), Layer 2 (`net-db-sentinel` JSON), and Layer 3 (`runtime-watchdog` JSON) reports with path/symlink containment (`CWE-22`, `CWE-59`), `SHA-256` sidecar integrity verification (`LLM04` / `NIST SI-7`), credential redaction (`LLM02`), `NFKC` + indirect prompt-injection sanitization (`LLM01`), and `<sensor_telemetry>` XML sandboxing.
 * **Dual-Hat Smoke Test Verified:** Compressed cross-layer alerts to **`105 tokens`** (`<= 350` ceiling) while blocking tampered `.sha256` sidecars and out-of-workspace path traversal.
+
+### Step 3 — Declarative `Modelfile` & OWASP LLM03/LLM05/LLM07/LLM09/LLM10 Guardrails (`2026-12-23`)
+* **Provisioned `cyber-analyst:latest` (`Modelfile`):** Pinned `FROM qwen2.5-coder:3b` (`temperature=0.0`, `top_p=0.1`, `num_ctx=2048`, `num_predict=256`) with read-only cross-layer SOC instructions and upstream perimeter firewall (`pfSense`/cloud firewall) disambiguation.
+* **Implemented `src/cyber_analyst_agent/ai_guardrails.py`:** Enforces loopback-only HTTP binding with anti-SSRF redirect blocking (`LLM03` / `NIST SC-7`), strict JSON schema & `MITRE ATT&CK` validation (`LLM05`), canary/system-prompt leak blocking (`LLM07`), symbolic evidence grounding cross-checks (`LLM09`), and bounded prompt/response ceilings (`LLM10`).
+* **Dual-Hat Verification (`14.36 tok/s`):** Verified blocking of external URLs, canary leaks, and fabricated rule IDs (`FAKE-RULE-999`), while correlating live Layer 2 + Layer 3 telemetry (`['NET-DB-01', 'RW-003']` -> `CRITICAL`).
