@@ -24,3 +24,7 @@
 * **Provisioned `cyber-analyst:latest` (`Modelfile`):** Pinned `FROM qwen2.5-coder:3b` (`temperature=0.0`, `top_p=0.1`, `num_ctx=2048`, `num_predict=256`) with read-only cross-layer SOC instructions and upstream perimeter firewall (`pfSense`/cloud firewall) disambiguation.
 * **Implemented `src/cyber_analyst_agent/ai_guardrails.py`:** Enforces loopback-only HTTP binding with anti-SSRF redirect blocking (`LLM03` / `NIST SC-7`), strict JSON schema & `MITRE ATT&CK` validation (`LLM05`), canary/system-prompt leak blocking (`LLM07`), symbolic evidence grounding cross-checks (`LLM09`), and bounded prompt/response ceilings (`LLM10`).
 * **Dual-Hat Verification (`14.36 tok/s`):** Verified blocking of external URLs, canary leaks, and fabricated rule IDs (`FAKE-RULE-999`), while correlating live Layer 2 + Layer 3 telemetry (`['NET-DB-01', 'RW-003']` -> `CRITICAL`).
+
+### Step 4 — Governance-Bounded Incident Response & QA/BVT Framework (`2026-12-24`)
+* **Implemented `src/cyber_analyst_agent/response_engine.py`:** Enforces `OWASP LLM06` (zero autonomous shell execution; all NIST SP 800-61 playbooks require explicit human approval), symbolic clean-baseline (`INFO`/`0`) & upstream perimeter firewall disambiguation (`UPSTREAM_PERIMETER_VERIFIED`, `LOW`/`1`), and `CWE-117`-safe JSON/CSV/Markdown report rendering.
+* **Established Formal SE/QA Governance (`docs/QA_BVT_REPORT.md`):** Documented Requirements Traceability Matrix (`REQ-01`–`REQ-10`), Build Verification Gates (`BVT-01`–`BVT-04`), and Defect Management Register (`DEF-001`–`DEF-003`).
