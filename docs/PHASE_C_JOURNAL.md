@@ -28,3 +28,9 @@
 ### Step 4 — Governance-Bounded Incident Response & QA/BVT Framework (`2026-12-24`)
 * **Implemented `src/cyber_analyst_agent/response_engine.py`:** Enforces `OWASP LLM06` (zero autonomous shell execution; all NIST SP 800-61 playbooks require explicit human approval), symbolic clean-baseline (`INFO`/`0`) & upstream perimeter firewall disambiguation (`UPSTREAM_PERIMETER_VERIFIED`, `LOW`/`1`), and `CWE-117`-safe JSON/CSV/Markdown report rendering.
 * **Established Formal SE/QA Governance (`docs/QA_BVT_REPORT.md`):** Documented Requirements Traceability Matrix (`REQ-01`–`REQ-10`), Build Verification Gates (`BVT-01`–`BVT-04`), and Defect Management Register (`DEF-001`–`DEF-003`).
+
+### Step 5 — Unified CLI (`cli.py`), Zero-Dependency Loopback Web SOC Console (`web_ui.py`) & `BVT-05` (`2026-12-26`)
+* **Implemented Packaging & Supply-Chain Governance:** Added `pyproject.toml` (`dependencies = []`, `Modelfile` bundled in package data), `MIT LICENSE`, and `SECURITY.md`.
+* **Implemented `src/cyber_analyst_agent/cli.py`:** Unified headless SIEM/CI entrypoint (`exit 0/1/2/3`) with atomic `O_NOFOLLOW` + `fstat()` `0640` report exports (`CWE-22/59/367`) and `--print-modelfile`.
+* **Implemented `src/cyber_analyst_agent/web_ui.py` (`127.0.0.1:8080`):** Zero-dependency dark-slate SOC Triage Console protected by `NIST SC-7` loopback binding, `CWE-352` constant-time CSRF tokens, `CWE-79` HTML escaping + zero-script `Content-Security-Policy`, `CWE-113` download filename sanitization, and `CWE-400` (`HTTP 413/415/408`) request bounds.
+* **`BVT-05` Security Smoke Gate Verified (`TC-01`–`TC-05`):** Passed all automated HTTP attack rejections and live `cyber-analyst` inference across CLI and Web UI modes.
