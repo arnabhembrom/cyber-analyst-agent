@@ -72,3 +72,4 @@
 | Build Gate | Date (IST) | Module Under Test | Critical Path Security Smoke Assertions | Verdict |
 | :--- | :--- | :--- | :--- | :--- |
 | **`BVT-05`** | `2026-12-26` | `cli.py` + `web_ui.py` + `pyproject.toml` | `0.0.0.0` bind block, `CSRF 403`, `HTTP 415/413`, live Web UI triage + XSS escape + CSV download, CLI exit `2` | **PASS** |
+| **`DEF-004`** | Medium / P2 | `ai_guardrails.py` & `web_ui.py` | Cold-start model load (`~100s` on CPU VirtualBox) exceeded initial `90s` inference timeout (`HTTP 400`). | Raised `DEFAULT_TIMEOUT_SEC` and `SOCKET_TIMEOUT_SEC` to `180s` (`3 min`) to accommodate cold loads cleanly. **Closed (Verified)** |

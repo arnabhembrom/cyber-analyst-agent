@@ -42,7 +42,7 @@ from cyber_analyst_agent.response_engine import (
 from cyber_analyst_agent.telemetry_fusion import TelemetrySecurityError, sanitize_untrusted_text
 
 MAX_POST_BYTES = 1_048_576  # 1 MiB POST body ceiling (CWE-400 / OWASP LLM10)
-SOCKET_TIMEOUT_SEC = 30.0
+SOCKET_TIMEOUT_SEC = 180.0
 _SAFE_FILENAME_RE = re.compile(r"[^A-Za-z0-9._-]")
 
 def _esc(value: Any) -> str:

@@ -29,7 +29,7 @@ ALLOWED_HOSTS = {"127.0.0.1", "localhost", "::1"}
 ALLOWED_SEVERITIES = {"INFO", "LOW", "MEDIUM", "HIGH", "CRITICAL"}
 MAX_PROMPT_CHARS = 2400
 MAX_RESPONSE_BYTES = 16_384
-DEFAULT_TIMEOUT_SEC = 90
+DEFAULT_TIMEOUT_SEC = 180
 
 # Session canary and system delimiter patterns blocked from appearing in model output (OWASP LLM07)
 _CANARY_TOKEN = "CANARY_7F9A_INTERNAL_ONLY"
