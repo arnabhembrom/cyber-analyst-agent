@@ -55,3 +55,20 @@
 | Build Gate | Date (IST) | Module Under Test | Critical Path Security Smoke Assertions | Verdict |
 | :--- | :--- | :--- | :--- | :--- |
 | **`BVT-05`** | `2026-12-26` | `cli.py` + `web_ui.py` + `pyproject.toml` | `0.0.0.0` bind block, `CSRF 403`, `HTTP 415/413`, live Web UI triage + XSS escape + CSV download, CLI exit `2` | **PASS** |
+
+---
+
+## 4. Step 5 `SSE & SPM` Expansion (`REQ-10` – `REQ-15` & `BVT-05` Security Smoke Gate)
+
+| Req ID | `STRIDE` / Security Requirement | Implementing Module | Verification Gate | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **`REQ-10`** | Unified CLI (`--audit`, `--net`, `--runtime`) + `O_NOFOLLOW` regular-file report exports (`0640`) | `src/cyber_analyst_agent/cli.py` | `BVT-05 (TC-05)` | **PASS** |
+| **`REQ-11`** | Loopback-only binding (`127.0.0.1`) for Web UI; non-loopback `0.0.0.0` rejected (`NIST SC-7`) | `cli.py` + `web_ui.py` | `BVT-05 (TC-01)` | **PASS** |
+| **`REQ-12`** | Per-session cryptographic CSRF token validated via `hmac.compare_digest` (`OWASP CWE-352`) | `src/cyber_analyst_agent/web_ui.py` | `BVT-05 (TC-02)` | **PASS** |
+| **`REQ-13`** | Strict `html.escape(..., quote=True)` + zero-script `CSP` + `CWE-113` filename hygiene (`CWE-79`) | `src/cyber_analyst_agent/web_ui.py` | `BVT-05 (TC-04)` | **PASS** |
+| **`REQ-14`** | `HTTP 415` Content-Type gate, `1 MiB` `HTTP 413` POST cap & `HTTP 408` Slowloris timeout (`CWE-400`) | `src/cyber_analyst_agent/web_ui.py` | `BVT-05 (TC-03)` | **PASS** |
+| **`REQ-15`** | Tamper-evident `SHA-256` provenance & human sign-off flags in CLI and Web UI (`NIST AU-9`) | `cli.py` + `web_ui.py` | `BVT-05 (TC-04/05)` | **PASS** |
+
+| Build Gate | Date (IST) | Module Under Test | Critical Path Security Smoke Assertions | Verdict |
+| :--- | :--- | :--- | :--- | :--- |
+| **`BVT-05`** | `2026-12-26` | `cli.py` + `web_ui.py` + `pyproject.toml` | `0.0.0.0` bind block, `CSRF 403`, `HTTP 415/413`, live Web UI triage + XSS escape + CSV download, CLI exit `2` | **PASS** |
