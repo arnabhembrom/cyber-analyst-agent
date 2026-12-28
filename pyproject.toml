@@ -9,7 +9,7 @@ description = "Local neuro-symbolic AI triage and incident response orchestrator
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "Not Disclose", email = "notdisclose@github.com" }]
+authors = [{ name = "Arnab Hembrom", email = "notdisclose@github.com" }]
 keywords = ["cybersecurity", "neuro-symbolic", "ollama", "owasp-llm", "mitre-attack", "incident-response"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
