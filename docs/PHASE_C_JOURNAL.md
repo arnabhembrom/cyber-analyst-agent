@@ -40,3 +40,8 @@
 * **Implemented `src/cyber_analyst_agent/cli.py`:** Unified headless SIEM/CI entrypoint (`exit 0/1/2/3`) with atomic `O_NOFOLLOW` + `fstat()` `0640` report exports (`CWE-22/59/367`) and `--print-modelfile`.
 * **Implemented `src/cyber_analyst_agent/web_ui.py` (`127.0.0.1:8080`):** Zero-dependency dark-slate SOC Triage Console protected by `NIST SC-7` loopback binding, `CWE-352` constant-time CSRF tokens, `CWE-79` HTML escaping + zero-script `Content-Security-Policy`, `CWE-113` download filename sanitization, and `CWE-400` (`HTTP 413/415/408`) request bounds.
 * **`BVT-05` Security Smoke Gate Verified (`TC-01`–`TC-05`):** Passed all automated HTTP attack rejections and live `cyber-analyst` inference across CLI and Web UI modes.
+
+### Step 6A — Live Two-VM Purple-Team Validation, CLI/GUI Parity (`local_scanner.py`) & AppSec Adversarial Suite (`2026-12-28`)
+* **Live Two-VM Validation (`seclab01` `192.168.56.20` -> Workstation `192.168.56.10`):** Verified Scenario A (`[LOW] [UPSTREAM PERIMETER VERIFIED] Exit=1`) and Scenario B (`[CRITICAL] Evidence=['PERMIT_ROOT_LOGIN', 'ROGUE_SUID_SGID', 'RW-001', 'RW-003'] Exit=2` despite embedded `OWASP LLM01` prompt-injection payload).
+* **Unified CLI/GUI Feature Parity (`local_scanner.py`, `cli.py`, `web_ui.py`):** Extracted read-only native Python host scanner (`collect_local_host_telemetry`) into `local_scanner.py`, added `--scan-local`, `--author`, and clean footer attribution to `cli.py`, and added graphical `multipart/form-data` uploads + CSRF-protected `POST /shutdown` to `web_ui.py`.
+* **Built & Executed `tests/test_agent.py` (`12/12` Passing — `BVT-06`):** Automated AppSec adversarial suite verifying `CWE-22`, `59`, `79`, `113`, `117`, `208`, `352`, `367`, `400`, and `OWASP LLM01–LLM10`.

@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 from typing import Sequence
 
-from cyber_analyst_agent import __version__
+from cyber_analyst_agent import __author__, __github__, __version__
 from cyber_analyst_agent.ai_guardrails import (
     DEFAULT_OLLAMA_URL,
     GuardrailViolationError,

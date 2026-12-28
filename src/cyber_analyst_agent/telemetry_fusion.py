@@ -196,7 +196,7 @@ def parse_network_json(raw_bytes: bytes) -> dict[str, Any]:
         raise TelemetrySecurityError("Layer 2 telemetry root must be a JSON object.")
 
     host = sanitize_untrusted_text(data.get("target") or data.get("host") or "unknown", 64)
-    raw_findings = data.get("findings") or data.get("alerts") or data.get("open_ports") or []
+    raw_findings = data.get("findings") or data.get("deltas") or data.get("alerts") or data.get("open_ports") or []
     findings: list[dict[str, str]] = []
     if isinstance(raw_findings, list):
         for item in raw_findings[:MAX_FINDINGS_PER_LAYER]:
