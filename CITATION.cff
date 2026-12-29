@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use cyber-analyst-agent in your research or security operations, please cite it as below."
+title: "cyber-analyst-agent: Local Neuro-Symbolic AI Triage & Incident Response Orchestrator"
+version: "1.0.0"
+date-released: "2026-12-29"
+license: "MIT"
+authors:
+  - name: "Arnab Hembrom"
+    alias: "@arnabhembrom"
+keywords:
+  - "neuro-symbolic AI"
+  - "security operations center"
+  - "incident response"
+  - "MITRE ATT&CK"
+  - "NIST SP 800-61"
+  - "OWASP LLM Top 10"
+  - "air-gapped SLM"
+repository-code: "https://github.com/arnabhembrom/cyber-analyst-agent"
