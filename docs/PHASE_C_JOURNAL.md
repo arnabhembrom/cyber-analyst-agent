@@ -45,3 +45,6 @@
 * **Live Two-VM Validation (`seclab01` `192.168.56.20` -> Workstation `192.168.56.10`):** Verified Scenario A (`[LOW] [UPSTREAM PERIMETER VERIFIED] Exit=1`) and Scenario B (`[CRITICAL] Evidence=['PERMIT_ROOT_LOGIN', 'ROGUE_SUID_SGID', 'RW-001', 'RW-003'] Exit=2` despite embedded `OWASP LLM01` prompt-injection payload).
 * **Unified CLI/GUI Feature Parity (`local_scanner.py`, `cli.py`, `web_ui.py`):** Extracted read-only native Python host scanner (`collect_local_host_telemetry`) into `local_scanner.py`, added `--scan-local`, `--author`, and clean footer attribution to `cli.py`, and added graphical `multipart/form-data` uploads + CSRF-protected `POST /shutdown` to `web_ui.py`.
 * **Built & Executed `tests/test_agent.py` (`12/12` Passing — `BVT-06`):** Automated AppSec adversarial suite verifying `CWE-22`, `59`, `79`, `113`, `117`, `208`, `352`, `367`, `400`, and `OWASP LLM01–LLM10`.
+
+### Step 6B — Final Release Documentation (`README.md`, `METHODOLOGY.md`, `BENCHMARKS.md`, `CITATION.cff`) (`2026-12-29`)
+* Completed publication-ready `README.md` (with embedded Web SOC Console screenshot, Mermaid architecture diagram, deployment patterns, and `v1.1.0` `--watch-dir` roadmap), `docs/METHODOLOGY.md`, `docs/BENCHMARKS.md`, and `CITATION.cff` dynamically synchronized with `__init__.py` author metadata.
