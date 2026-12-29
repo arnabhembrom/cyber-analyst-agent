@@ -18,6 +18,7 @@ import importlib.resources
 import os
 import stat
 import sys
+import tempfile
 from pathlib import Path
 from typing import Sequence
 
@@ -28,6 +29,7 @@ from cyber_analyst_agent.ai_guardrails import (
     analyze_fused_context,
     validate_loopback_endpoint,
 )
+from cyber_analyst_agent.local_scanner import collect_local_host_telemetry
 from cyber_analyst_agent.response_engine import (
     IncidentReport,
     build_incident_report,
@@ -42,8 +44,10 @@ from cyber_analyst_agent.telemetry_fusion import (
 )
 
 DEFAULT_MODEL_NAME = "cyber-analyst"
+AUTHOR_ATTRIBUTION = f"{__author__} ({__github__})"
 EXIT_SECURITY_ERROR = 3
 ALLOWED_BIND_HOSTS = {"127.0.0.1", "localhost", "::1"}
+
 
 def write_contained_report(out_path: Path, base_dir: Path, content: str) -> Path:
     """Write report content atomically to a contained regular file using O_NOFOLLOW (CWE-22/59/367)."""
@@ -93,6 +97,7 @@ def write_contained_report(out_path: Path, base_dir: Path, content: str) -> Path
 
     return cur
 
+
 def run_triage_pipeline(
     base_dir: Path,
     audit_csv: Path | None = None,
@@ -113,6 +118,7 @@ def run_triage_pipeline(
     triage = analyze_fused_context(fused, model_name=model_name, endpoint_url=endpoint_url)
     return build_incident_report(fused, triage)
 
+
 def build_arg_parser() -> argparse.ArgumentParser:
     """Construct CLI argument parser for headless triage and loopback Web UI launch."""
     parser = argparse.ArgumentParser(
@@ -120,6 +126,11 @@ def build_arg_parser() -> argparse.ArgumentParser:
         description="Local Neuro-Symbolic AI Triage & Incident Response Orchestrator (OWASP LLM01-LLM10).",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    parser.add_argument(
+        "--author",
+        action="store_true",
+        help="Display author attribution and license metadata.",
+    )
     parser.add_argument(
         "--base-dir",
         type=Path,
@@ -130,6 +141,11 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--net", type=Path, help="Path to Layer 2 net-db-sentinel JSON report.")
     parser.add_argument("--runtime", type=Path, help="Path to Layer 3 runtime-watchdog JSON summary.")
     parser.add_argument("--runtime-sha256", type=Path, help="Optional SHA-256 sidecar digest for Layer 3 JSON.")
+    parser.add_argument(
+        "--scan-local",
+        action="store_true",
+        help="Run read-only native Python local host scan when no sensor files are supplied.",
+    )
     parser.add_argument(
         "--model",
         default=DEFAULT_MODEL_NAME,
@@ -166,10 +182,15 @@ def build_arg_parser() -> argparse.ArgumentParser:
     )
     return parser
 
+
 def main(argv: Sequence[str] | None = None) -> int:
     """CLI entrypoint returning deterministic exit codes (0, 1, 2, or 3)."""
     parser = build_arg_parser()
     args = parser.parse_args(argv)
+
+    if args.author:
+        print(f"cyber-analyst-agent v{__version__} | Developed by {AUTHOR_ATTRIBUTION} | MIT License")
+        return 0
 
     if args.print_modelfile:
         modelfile_text = importlib.resources.files("cyber_analyst_agent").joinpath("Modelfile").read_text(encoding="utf-8")
@@ -199,15 +220,29 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             return 0
 
-        report = run_triage_pipeline(
-            base_dir=base_dir,
-            audit_csv=args.audit,
-            network_json=args.net,
-            runtime_json=args.runtime,
-            runtime_sha256=args.runtime_sha256,
-            model_name=safe_model,
-            endpoint_url=args.endpoint,
-        )
+        if args.scan_local:
+            with tempfile.TemporaryDirectory(prefix="caa_cliscan_") as tmpdir:
+                tmp = Path(tmpdir)
+                audit_p, net_p, rt_p, sha_p = collect_local_host_telemetry(tmp)
+                report = run_triage_pipeline(
+                    base_dir=tmp,
+                    audit_csv=audit_p,
+                    network_json=net_p,
+                    runtime_json=rt_p,
+                    runtime_sha256=sha_p,
+                    model_name=safe_model,
+                    endpoint_url=args.endpoint,
+                )
+        else:
+            report = run_triage_pipeline(
+                base_dir=base_dir,
+                audit_csv=args.audit,
+                network_json=args.net,
+                runtime_json=args.runtime,
+                runtime_sha256=args.runtime_sha256,
+                model_name=safe_model,
+                endpoint_url=args.endpoint,
+            )
 
         if args.json_out:
             write_contained_report(args.json_out, base_dir, render_report_json(report))
@@ -219,11 +254,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"[{report.final_severity}] Host={report.host} | Stage={report.kill_chain_stage} | Exit={report.exit_code}")
         print(f"Evidence={report.verified_evidence_ids} | MITRE={report.mitre_techniques}")
         print(f"Summary: {report.correlated_summary}")
+        print(f"-- cyber-analyst-agent v{__version__} | Developed by {AUTHOR_ATTRIBUTION} | MIT License")
         return report.exit_code
 
     except (TelemetrySecurityError, GuardrailViolationError, OSError) as exc:
         print(f"[SECURITY / INPUT ERROR] {exc}", file=sys.stderr)
         return EXIT_SECURITY_ERROR
+
 
 if __name__ == "__main__":
     raise SystemExit(main())
