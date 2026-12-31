@@ -7,6 +7,7 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](pyproject.toml)
 [![Dependencies: Zero](https://img.shields.io/badge/Third--Party%20Dependencies-0%20(stdlib%20only)-success.svg)](pyproject.toml)
 [![OWASP LLM Top 10](https://img.shields.io/badge/OWASP%20LLM%20Top%2010-Hardened-informational.svg)](docs/BENCHMARKS.md)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25760479.svg)](https://doi.org/10.5281/zenodo.25760479)
 
 ---
 
